@@ -42,6 +42,8 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Edit and delete actions are now connected to the backend note endpoints; client lint and production build pass again.
 - Jest client suite passed: 1 suite, 3 tests.
 - Mocha/Chai backend suite passed: 2 tests.
+- Mocha/Chai backend suite now passes: 3 tests, including token revocation.
+- Note PATCH now whitelists editable fields; logout revokes the presented bearer token in-process.
 - CI workflow added; GitHub execution is not locally verifiable until pushed and run by GitHub Actions.
 
 ## Branch / PR tracking

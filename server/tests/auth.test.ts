@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { hashPassword, readToken, signToken, verifyPassword } from '../src/utils/auth.js'
+import { hashPassword, readToken, revokeToken, signToken, verifyPassword } from '../src/utils/auth.js'
 
 describe('authentication primitives', () => {
   it('hashes passwords and verifies only the original password', async () => {
@@ -13,5 +13,11 @@ describe('authentication primitives', () => {
     const token = signToken('user-123')
     expect(readToken(token)).to.equal('user-123')
     expect(readToken(`${token}tampered`)).to.equal(null)
+  })
+
+  it('revokes a token during logout', () => {
+    const token = signToken('logout-user')
+    revokeToken(token)
+    expect(readToken(token)).to.equal(null)
   })
 })
