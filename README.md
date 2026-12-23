@@ -50,6 +50,8 @@ npm run dev:client
 npm run dev:server
 ```
 
+The frontend reads `client/.env` when `VITE_API_URL` is set. A safe example is provided in `client/.env.example`; the default API URL is `http://localhost:5000/api`.
+
 ### Build both applications
 
 ```bash
@@ -68,7 +70,17 @@ Authentication endpoints are `POST /api/auth/signup` and `POST /api/auth/login`.
 Authenticated note endpoints are `GET|POST /api/notes`, `PATCH|DELETE /api/notes/:id`.
 Send the returned token as `Authorization: Bearer <token>`.
 
+The note editor stores Tiptap-generated HTML in the existing note `content` field and supports headings, bold, italic, underline, strike-through, lists, task lists, blockquotes, alignment, text color, highlights, undo/redo, and clear formatting.
+
 Set `DATABASE_URL`, `JWT_SECRET`, `PORT`, and `NODE_ENV` in `server/.env`. The Prisma schema is in `server/prisma/schema.prisma`; run Prisma generation and migrations after configuring MySQL.
+
+## Tests
+
+```bash
+npm test --workspace client
+npm run test:mocha --workspace server
+npm test --workspace server
+```
 
 ## Project status
 

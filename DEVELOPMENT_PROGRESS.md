@@ -22,7 +22,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | SonarQube | Configured | `sonar-project.properties` and conditional CI job; analysis requires `SONAR_TOKEN` and `SONAR_HOST_URL` repository configuration |
 | CI pipeline | Configured | `.github/workflows/ci.yml` runs client/server lint, builds, Jest, Node tests, and Mocha/Chai |
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
-| Documentation | In progress | This matrix and existing README; expand setup/API instructions |
+| Documentation | In progress | README now documents frontend API configuration, editor capabilities, and test commands; final API/setup expansion remains |
 | Frontend API integration | In progress | Centralized authenticated API client, signup/login/logout, server-backed note loading and CRUD wired on `feature/frontend-api-integration` |
 | Rich-text editor | In progress | Tiptap editor with functional formatting, alignment, text color, highlight, HTML persistence through existing `Note.content`, and create/edit mode; component coverage remains |
 
