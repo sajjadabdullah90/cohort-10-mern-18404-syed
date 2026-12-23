@@ -36,6 +36,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Database-backed smoke test passed: signup 201, note create 201, cross-user delete 404, login 200, logout 200.
 - Full build passed and existing server tests passed: 3/3.
 - SonarQube analysis has not been run because no server/token was provided.
+- `npm audit --omit=dev` reports 4 high and 1 critical transitive findings through Prisma 7 tooling; npm's available fix is Prisma 8.0.1 (major upgrade), which is deferred to a dedicated compatibility review rather than applied blindly.
 - Frontend lint passed after API/editor integration.
 - Frontend production build passed with a Vite chunk-size warning from Tiptap bundle size.
 - Server production build and existing 3 backend tests passed again.
