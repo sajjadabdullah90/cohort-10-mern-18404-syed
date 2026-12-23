@@ -19,7 +19,8 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | Global exception handling | Complete foundation | Consistent errors, 404, malformed JSON handling |
 | Mocha/Chai backend tests | In progress | Mocha/Chai auth primitive tests pass; expand controller/database/authorization suites |
 | Jest frontend tests | In progress | Jest/JSDOM setup and API client tests added; expand component/editor coverage |
-| SonarQube | Configured | `sonar-project.properties`; server/token and CI execution still required |
+| SonarQube | Configured | `sonar-project.properties` and conditional CI job; analysis requires `SONAR_TOKEN` and `SONAR_HOST_URL` repository configuration |
+| CI pipeline | Configured | `.github/workflows/ci.yml` runs client/server lint, builds, Jest, Node tests, and Mocha/Chai |
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
 | Documentation | In progress | This matrix and existing README; expand setup/API instructions |
 | Frontend API integration | In progress | Centralized authenticated API client, signup/login/logout, server-backed note loading and CRUD wired on `feature/frontend-api-integration` |
@@ -41,6 +42,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Edit and delete actions are now connected to the backend note endpoints; client lint and production build pass again.
 - Jest client suite passed: 1 suite, 3 tests.
 - Mocha/Chai backend suite passed: 2 tests.
+- CI workflow added; GitHub execution is not locally verifiable until pushed and run by GitHub Actions.
 
 ## Branch / PR tracking
 
