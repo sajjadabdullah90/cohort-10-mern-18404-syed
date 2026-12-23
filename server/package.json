@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "test": "node --import tsx --test tests/health.test.ts",
-    "test:mocha": "node --import tsx ../node_modules/mocha/bin/mocha.js tests/auth.test.ts"
+    "test:mocha": "node --import tsx ../node_modules/mocha/bin/mocha.js tests/auth.test.ts",
+    "test:db": "node --import tsx ../node_modules/mocha/bin/mocha.js tests/db.integration.test.ts"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",
