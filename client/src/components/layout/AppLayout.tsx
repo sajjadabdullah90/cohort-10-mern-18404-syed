@@ -5,18 +5,13 @@ import Sidebar from './Sidebar'
 import './AppLayout.css'
 
 function AppLayout() {
-  const { persistenceError } = useNotes()
+  useNotes()
 
   return (
     <div className="app-shell">
       <Sidebar />
       <main className="app-main">
         <Header />
-        {persistenceError && (
-          <p className="app-storage-warning" role="alert">
-            {persistenceError}
-          </p>
-        )}
         <div className="app-content">
           <Outlet />
         </div>

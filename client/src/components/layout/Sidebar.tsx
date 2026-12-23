@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Archive, FileText, LayoutDashboard, Settings, Star, X } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'; import { useAuth } from '../../hooks/useAuth'
 import './Sidebar.css'
 
 const items = [
@@ -11,6 +11,7 @@ const items = [
 ]
 
 function Sidebar() {
+ const { logout } = useAuth()
  const [isOpen,setIsOpen] = useState(false)
  const [isMobile,setIsMobile] = useState(false)
  const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -85,7 +86,7 @@ function Sidebar() {
    <div className="sidebar__section-label">WORKSPACE</div><nav className="sidebar__navigation" aria-label="Main navigation">
     {items.map(({label,to,icon:Icon,end}) => <NavLink key={to} to={to} end={end} onClick={close} className={({isActive}) => 'sidebar__link ' + (isActive ? 'sidebar__link--active' : '')}><Icon className="sidebar__link-icon" size={18} strokeWidth={1.8}/><span>{label}</span></NavLink>)}
    </nav>
-   <div className="sidebar__bottom"><NavLink className={({isActive}) => 'sidebar__link ' + (isActive ? 'sidebar__link--active' : '')} to="/settings" onClick={close}><Settings className="sidebar__link-icon" size={18} strokeWidth={1.8}/><span>Settings</span></NavLink><div className="sidebar__profile"><div className="sidebar__avatar" aria-hidden="true">SA</div><div className="sidebar__profile-copy"><strong>My Workspace</strong><span>Personal account</span></div><span className="sidebar__profile-menu" aria-hidden="true">···</span></div></div>
+   <div className="sidebar__bottom"><NavLink className={({isActive}) => 'sidebar__link ' + (isActive ? 'sidebar__link--active' : '')} to="/settings" onClick={close}><Settings className="sidebar__link-icon" size={18} strokeWidth={1.8}/><span>Settings</span></NavLink><button className="sidebar__link" type="button" onClick={() => void logout()}><span>Log out</span></button><div className="sidebar__profile"><div className="sidebar__avatar" aria-hidden="true">SA</div><div className="sidebar__profile-copy"><strong>My Workspace</strong><span>Personal account</span></div><span className="sidebar__profile-menu" aria-hidden="true">···</span></div></div>
   </aside>
  </>
 }

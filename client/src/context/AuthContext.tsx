@@ -1,0 +1,6 @@
+import { createContext, useMemo, useState, type ReactNode } from 'react'
+import { api, clearToken, setToken } from '../lib/api'
+type User = { id: string; email: string; name: string }; type Auth = { user: User | null; loading: boolean; login: (email: string, password: string) => Promise<void>; signup: (name: string, email: string, password: string) => Promise<void>; logout: () => Promise<void> }
+const Context = createContext<Auth | null>(null)
+export function AuthProvider({ children }: { children: ReactNode }) { const [user, setUser] = useState<User | null>(null); const authenticate = async (path: string, body: object) => { const result = await api<{ user: User; token: string }>(path, { method: 'POST', body: JSON.stringify(body) }); setToken(result.token); setUser(result.user) }; const value = useMemo<Auth>(() => ({ user, loading: false, login: (email, password) => authenticate('/auth/login', { email, password }), signup: (name, email, password) => authenticate('/auth/signup', { name, email, password }), logout: async () => { try { await api('/auth/logout', { method: 'POST' }) } finally { clearToken(); setUser(null) } } }), [user]); return <Context.Provider value={value}>{children}</Context.Provider> }
+export const AuthContext = Context

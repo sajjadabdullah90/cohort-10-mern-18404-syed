@@ -22,6 +22,8 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | SonarQube | Configured | `sonar-project.properties`; server/token and CI execution still required |
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
 | Documentation | In progress | This matrix and existing README; expand setup/API instructions |
+| Frontend API integration | In progress | Centralized authenticated API client, signup/login/logout, server-backed note loading and CRUD wired on `feature/frontend-api-integration` |
+| Rich-text editor | In progress | Tiptap editor with formatting toolbar, HTML persistence through existing `Note.content`; add edit-mode UI and Jest coverage |
 
 ## Validation
 
@@ -33,8 +35,12 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Database-backed smoke test passed: signup 201, note create 201, cross-user delete 404, login 200, logout 200.
 - Full build passed and existing server tests passed: 3/3.
 - SonarQube analysis has not been run because no server/token was provided.
+- Frontend lint passed after API/editor integration.
+- Frontend production build passed with a Vite chunk-size warning from Tiptap bundle size.
+- Server production build and existing 3 backend tests passed again.
 
 ## Branch / PR tracking
 
 - Current working branch: `feature/backend-foundation`.
 - No new remote PR was created in this pass, per request.
+- Frontend branch: `feature/frontend-api-integration`; PR creation is intentionally pending.
