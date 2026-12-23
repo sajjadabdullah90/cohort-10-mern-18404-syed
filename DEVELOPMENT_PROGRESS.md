@@ -18,7 +18,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | MySQL schema/migrations | Complete foundation | Prisma schema, generated client, and applied migration `20261223171505_init`; local DB verified |
 | Global exception handling | Complete foundation | Consistent errors, 404, malformed JSON handling |
 | Mocha/Chai backend tests | Pending | Existing tests use Node test; add required Mocha/Chai suite |
-| Jest frontend tests | Pending | Add Jest and component tests |
+| Jest frontend tests | In progress | Jest/JSDOM setup and API client tests added; expand component/editor coverage |
 | SonarQube | Configured | `sonar-project.properties`; server/token and CI execution still required |
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
 | Documentation | In progress | This matrix and existing README; expand setup/API instructions |
@@ -39,6 +39,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Frontend production build passed with a Vite chunk-size warning from Tiptap bundle size.
 - Server production build and existing 3 backend tests passed again.
 - Edit and delete actions are now connected to the backend note endpoints; client lint and production build pass again.
+- Jest client suite passed: 1 suite, 3 tests.
 
 ## Branch / PR tracking
 
