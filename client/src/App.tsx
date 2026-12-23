@@ -8,8 +8,10 @@ import SettingsPage from './pages/SettingsPage'
 import './App.css'
 import AuthPage from './pages/AuthPage'
 import { getToken } from './lib/api'
+import { useAuth } from './hooks/useAuth'
 function App() {
- if (!getToken()) return <AuthPage />
+ const { user } = useAuth()
+ if (!user && !getToken()) return <AuthPage />
  return <Routes><Route element={<AppLayout/>}><Route path="/" element={<DashboardPage/>}/><Route path="/notes" element={<NotesPage/>}/><Route path="/favorites" element={<FavoritesPage/>}/><Route path="/archived" element={<ArchivedPage/>}/><Route path="/settings" element={<SettingsPage/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Route></Routes>
 }
 export default App
