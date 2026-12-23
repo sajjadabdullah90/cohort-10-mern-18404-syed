@@ -24,7 +24,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
 | Documentation | In progress | This matrix and existing README; expand setup/API instructions |
 | Frontend API integration | In progress | Centralized authenticated API client, signup/login/logout, server-backed note loading and CRUD wired on `feature/frontend-api-integration` |
-| Rich-text editor | In progress | Tiptap editor with formatting toolbar, HTML persistence through existing `Note.content`, and create/edit mode; Jest coverage remains |
+| Rich-text editor | In progress | Tiptap editor with functional core formatting, HTML persistence through existing `Note.content`, and create/edit mode; font/color/alignment breadth and component coverage remain |
 
 ## Validation
 
@@ -48,6 +48,6 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 
 ## Branch / PR tracking
 
-- Current working branch: `feature/backend-foundation`.
+- Current working branch: `feature/frontend-api-integration`.
 - No new remote PR was created in this pass, per request.
 - Frontend branch: `feature/frontend-api-integration`; PR creation is intentionally pending.
