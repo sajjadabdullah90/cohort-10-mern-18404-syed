@@ -43,7 +43,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Edit and delete actions are now connected to the backend note endpoints; client lint and production build pass again.
 - Jest client suite passed: 1 suite, 3 tests.
 - Mocha/Chai backend suite passed: 2 tests.
-- Mocha/Chai backend suite now passes: 3 tests, including token revocation.
+- Mocha/Chai backend suite now passes: 5 tests, including token revocation, unauthorized-route, and validation boundaries.
 - Optional `test:db` integration suite passed against local MySQL with `RUN_DB_TESTS=1`: 1 persistence/owner-filtering test.
 - Jest frontend suite now passes: 2 suites, 5 tests, including login/signup form behavior.
 - Note PATCH now whitelists editable fields; logout revokes the presented bearer token in-process.
