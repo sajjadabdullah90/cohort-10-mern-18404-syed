@@ -18,7 +18,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | MySQL schema/migrations | Complete foundation | Prisma schema, generated client, and applied migration `20261223171505_init`; local DB verified |
 | Global exception handling | Complete foundation | Consistent errors, 404, malformed JSON handling |
 | Mocha/Chai backend tests | In progress | Mocha/Chai auth primitive tests pass; expand controller/database/authorization suites |
-| Jest frontend tests | In progress | Jest/JSDOM setup and API client tests added; expand component/editor coverage |
+| Jest frontend tests | In progress | Jest/JSDOM setup, API client tests, and authentication form tests pass; expand editor/component coverage |
 | SonarQube | Configured | `sonar-project.properties` and conditional CI job; analysis requires `SONAR_TOKEN` and `SONAR_HOST_URL` repository configuration |
 | CI pipeline | Configured | `.github/workflows/ci.yml` runs client/server lint, builds, Jest, Node tests, and Mocha/Chai |
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
@@ -43,6 +43,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Jest client suite passed: 1 suite, 3 tests.
 - Mocha/Chai backend suite passed: 2 tests.
 - Mocha/Chai backend suite now passes: 3 tests, including token revocation.
+- Jest frontend suite now passes: 2 suites, 5 tests, including login/signup form behavior.
 - Note PATCH now whitelists editable fields; logout revokes the presented bearer token in-process.
 - CI workflow added; GitHub execution is not locally verifiable until pushed and run by GitHub Actions.
 
