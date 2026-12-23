@@ -80,7 +80,10 @@ Set `DATABASE_URL`, `JWT_SECRET`, `PORT`, and `NODE_ENV` in `server/.env`. The P
 npm test --workspace client
 npm run test:mocha --workspace server
 npm test --workspace server
+RUN_DB_TESTS=1 npm run test:db --workspace server
 ```
+
+The database integration test is opt-in and requires a reachable MySQL database configured through `DATABASE_URL`; it creates and removes its own uniquely named test records.
 
 ## Project status
 
