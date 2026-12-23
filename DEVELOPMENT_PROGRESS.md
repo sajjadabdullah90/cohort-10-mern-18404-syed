@@ -23,7 +23,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 | Responsive React screens | Partial | Dashboard/navigation exist; connect to authenticated API |
 | Documentation | In progress | This matrix and existing README; expand setup/API instructions |
 | Frontend API integration | In progress | Centralized authenticated API client, signup/login/logout, server-backed note loading and CRUD wired on `feature/frontend-api-integration` |
-| Rich-text editor | In progress | Tiptap editor with formatting toolbar, HTML persistence through existing `Note.content`; add edit-mode UI and Jest coverage |
+| Rich-text editor | In progress | Tiptap editor with formatting toolbar, HTML persistence through existing `Note.content`, and create/edit mode; Jest coverage remains |
 
 ## Validation
 
@@ -38,6 +38,7 @@ The repository contained a React/Vite UI with local mock-note persistence, an Ex
 - Frontend lint passed after API/editor integration.
 - Frontend production build passed with a Vite chunk-size warning from Tiptap bundle size.
 - Server production build and existing 3 backend tests passed again.
+- Edit and delete actions are now connected to the backend note endpoints; client lint and production build pass again.
 
 ## Branch / PR tracking
 
